@@ -1,0 +1,10 @@
+{
+	"name": "compact-point",
+	"version": "0.1.0",
+	"description": "Tells you the cheapest moment to compact a Claude Code session.",
+	"hooks": "./hooks/hooks.json",
+	"interface": {
+		"displayName": null,
+		"shortDescription": "Tells you the cheapest moment to compact a Claude Code session."
+	}
+}
