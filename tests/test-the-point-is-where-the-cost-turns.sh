@@ -21,8 +21,6 @@ assert() {
   fi
 }
 
-# A transcript the hook can read: one line per turn, holding the context that
-# turn was charged for.
 transcript() {
   local file="$1"
   shift
@@ -49,9 +47,9 @@ said() {
 
 printf 'Test group: the point is said once the context passes it\n'
 
-# 30k after the last compaction, growing 5k a turn: the formula puts the point
-# at 30 + sqrt(2 * 5 * 430), which is 96k.
-transcript "$work/past.jsonl" $(turns 30000 5000 15)
+after_compaction=30000
+growth_a_turn=5000
+transcript "$work/past.jsonl" $(turns "$after_compaction" "$growth_a_turn" 15)
 answer="$(said past "$work/past.jsonl")"
 
 printf '%s' "$answer" | grep --quiet --fixed-strings 'best point 96k'
@@ -75,17 +73,17 @@ assert "and another session is told once of its own" "$?" "a new session heard n
 
 printf '\nTest group: it holds its tongue where the advice would be wrong\n'
 
-transcript "$work/early.jsonl" $(turns 30000 5000 9)
+transcript "$work/early.jsonl" $(turns "$after_compaction" "$growth_a_turn" 9)
 early="$(said early "$work/early.jsonl")"
 [ -z "$early" ]
 assert "a context of 70k, short of the point, hears nothing" "$?" "it said: $early"
 
-transcript "$work/few.jsonl" $(turns 30000 5000 3)
+transcript "$work/few.jsonl" $(turns "$after_compaction" "$growth_a_turn" 3)
 few="$(said few "$work/few.jsonl")"
 [ -z "$few" ]
 assert "three turns is too few to average a growth from" "$?" "it said: $few"
 
-transcript "$work/flat.jsonl" $(turns 30000 0 15)
+transcript "$work/flat.jsonl" $(turns "$after_compaction" 0 15)
 flat="$(said flat "$work/flat.jsonl")"
 [ -z "$flat" ]
 assert "a context that does not grow never reaches a point" "$?" "it said: $flat"
@@ -96,13 +94,11 @@ assert "a transcript that is not there is not read" "$?" "it said: $missing"
 
 printf '\nTest group: the base is the context after the last compaction\n'
 
-# Two large turns, then a fall to 30k and the same climb: the point has to come
-# out where it did without them, or the fall was read as growth.
-transcript "$work/compacted.jsonl" 120000 140000 $(turns 30000 5000 15)
+transcript "$work/compacted.jsonl" 120000 140000 $(turns "$after_compaction" "$growth_a_turn" 15)
 compacted="$(said compacted "$work/compacted.jsonl")"
 
 printf '%s' "$compacted" | grep --quiet --fixed-strings 'best point 96k'
-assert "the turns before the fall are left out" "$?" "it said: $compacted"
+assert "the turns before the fall are left out of the growth" "$?" "it said: $compacted"
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
