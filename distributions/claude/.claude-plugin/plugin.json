@@ -1,6 +1,6 @@
 {
 	"name": "compact-point",
-	"version": "0.1.2",
+	"version": "0.2.0",
 	"description": "Tells you the cheapest moment to compact a Claude Code session.",
-	"author": null
+	"license": "MIT"
 }

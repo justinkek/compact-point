@@ -1,11 +1,11 @@
 {
 	"name": "compact-point",
-	"version": "0.1.2",
+	"version": "0.2.0",
 	"description": "Tells you the cheapest moment to compact a Claude Code session.",
 	"license": "MIT",
 	"repository": "justinkek/compact-point",
 	"ai-plugin-sdk": {
-		"version": "0.9.7"
+		"version": "0.10.2"
 	},
 	"hooks": {
 		"prompt": [

@@ -1,0 +1,14 @@
+{
+	"name": "compact-point",
+	"description": "Tells you the cheapest moment to compact a Claude Code session.",
+	"owner": {
+		"name": "justinkek"
+	},
+	"plugins": [
+		{
+			"name": "compact-point",
+			"source": "./distributions/claude",
+			"description": "Tells you the cheapest moment to compact a Claude Code session."
+		}
+	]
+}
