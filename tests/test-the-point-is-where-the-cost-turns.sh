@@ -61,6 +61,9 @@ assert "and the context it is at now" "$?" "it said: $answer"
 printf '%s' "$answer" | grep --quiet --fixed-strings '+5.0k a turn'
 assert "and the growth it measured" "$?" "it said: $answer"
 
+printf '%s' "$answer" | grep --quiet --fixed-strings 'costs 50k'
+assert "and what compacting now would cost" "$?" "it said: $answer"
+
 printf '\nTest group: it says nothing it has already said\n'
 
 again="$(said past "$work/past.jsonl")"
