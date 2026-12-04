@@ -55,7 +55,7 @@ answer="$(said past "$work/past.jsonl")"
 printf '%s' "$answer" | grep --quiet --fixed-strings 'best point 96k'
 assert "it names the point the formula gives" "$?" "it said: $answer"
 
-printf '%s' "$answer" | grep --quiet --fixed-strings '[compact] 100k'
+printf '%s' "$answer" | grep --quiet --fixed-strings '[compact-point] 100k'
 assert "and the context it is at now" "$?" "it said: $answer"
 
 printf '%s' "$answer" | grep --quiet --fixed-strings '+5.0k a turn'

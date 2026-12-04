@@ -7,7 +7,7 @@ never compacts anything itself, and it calls no model.
 
 On a prompt, once per context, one line:
 
-    [compact] 100k, best point 96k, +5.0k a turn - /compact now
+    [compact-point] 100k, best point 96k, +5.0k a turn - /compact now
 
 That is about 35 tokens. It says nothing at all until the context passes the
 point, and nothing twice for the same point in the same session.
