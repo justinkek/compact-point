@@ -57,5 +57,5 @@ EOF
 session="$(hook_field "$payload" session_id || printf 'no-session')"
 plugin_mark_once "said/$session-$point" && say_nothing
 
-printf '[compact] %sk, best point %sk, +%sk a turn - /compact now\n' \
+printf '[compact-point] %sk, best point %sk, +%sk a turn - /compact now\n' \
   "$context" "$point" "$growth" | hook_say "$event"
