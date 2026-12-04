@@ -85,5 +85,17 @@ you.
 
 ## Installing
 
-See 🔗 [INSTALL.md](INSTALL.md), and 🔗 [COMPATIBILITY.md](COMPATIBILITY.md)
-for what works where.
+<!-- ai-plugin-sdk install -->
+
+Copy/paste into your CLI prompt:
+
+```text
+Install the compact-point plugin from https://github.com/justinkek/compact-point, refer to the repo's INSTALL.md for instructions.
+```
+
+Or 🔗 [check the installation instructions](INSTALL.md).
+
+See 🔗 [product compatibility](COMPATIBILITY.md) for what installation,
+hooks and reloads support on each product and surface.
+
+<!-- ai-plugin-sdk install end -->
