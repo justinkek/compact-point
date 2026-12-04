@@ -15,15 +15,15 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "bash \"/opt/compact-point/distributions/claude-code-cloud/hooks/note-a-new-version.sh\""
+						"command": "bash \"/opt/compact-point/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/compact-point/distributions/claude-code-cloud/hooks/note-a-new-version.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"/opt/compact-point/distributions/claude-code-cloud/hooks/say-the-compact-point.sh\""
+						"command": "bash \"/opt/compact-point/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/compact-point/distributions/claude-code-cloud/hooks/say-the-compact-point.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"/opt/compact-point/distributions/claude-code-cloud/hooks/replay-notes.sh\""
+						"command": "bash \"/opt/compact-point/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/compact-point/distributions/claude-code-cloud/hooks/replay-notes.sh\""
 					}
 				]
 			}

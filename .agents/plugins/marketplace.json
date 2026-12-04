@@ -1,0 +1,16 @@
+{
+	"name": "compact-point",
+	"interface": {
+		"displayName": "compact-point",
+		"shortDescription": "Tells you the cheapest moment to compact a Claude Code session."
+	},
+	"plugins": [
+		{
+			"name": "compact-point",
+			"source": {
+				"source": "local",
+				"path": "./distributions/codex"
+			}
+		}
+	]
+}
