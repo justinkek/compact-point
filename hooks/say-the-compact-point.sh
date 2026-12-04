@@ -46,16 +46,16 @@ where_the_cost_turns="$(awk -v after="$after_compaction" -v now="$now_at" -v tur
     if (growth <= 0) exit 1
     point = base + sqrt(2 * growth * (base + 400))
     if (context <= point) exit 1
-    printf "%d %d %.1f", context + 0.5, point + 0.5, growth
+    printf "%d %d %.1f %d", context + 0.5, point + 0.5, growth, 0.1 * context + 40 + 0.5
   }
 ')" || say_nothing
 
-read -r context point growth <<EOF
+read -r context point growth costs <<EOF
 $where_the_cost_turns
 EOF
 
 session="$(hook_field "$payload" session_id || printf 'no-session')"
 plugin_mark_once "said/$session-$point" && say_nothing
 
-printf '[compact-point] %sk, best point %sk, +%sk a turn - /compact now\n' \
-  "$context" "$point" "$growth" | hook_say "$event"
+printf '[compact-point] %sk, best point %sk, +%sk a turn, costs %sk - /compact now\n' \
+  "$context" "$point" "$growth" "$costs" | hook_say "$event"
