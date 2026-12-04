@@ -2,7 +2,8 @@
 	"name": "compact-point",
 	"description": "Tells you the cheapest moment to compact a Claude Code session.",
 	"owner": {
-		"name": "justinkek"
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
 	},
 	"plugins": [
 		{
